@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Minuman Segar - Jualan Minuman Kekinian</title>
+    <link rel="stylesheet" href="stly.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <h2><i class="fas fa-coffee"></i>Best Brew</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home">Beranda</a>
+                <a href="#products">Produk</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Cari minuman...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button id="cartBtn" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+                <button id="loginBtn" class="auth-btn">Masuk</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Minuman anti boring &amp; best seller </h1>
+                <p>masi galau? atau sakit hati karena cinta? di kopiin aja di best Brew!</p>
+                <button class="cta-btn" onclick="scrollToProducts()">Pesan Sekarang</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Minuman Segar">
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section id="products" class="filters-section">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">Semua Kategori</option>
+                </select>
+                <input type="range" id="priceFilter" min="0" max="50000" value="50000">
+                <span id="priceValue">Rp 50.000</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div id="productsGrid" class="products-grid">
+                <!-- Products will be dynamically loaded here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span id="closeCart" class="close">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items dynamically loaded -->
+            </div>
+            <div class="cart-total">
+                <strong>Total: <span id="cartTotal">Rp 0</span></strong>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">Lanjut Checkout</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h3>Masuk / Daftar</h3>
+                <span id="closeLogin" class="close">&times;</span>
+            </div>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Masuk</button>
+                <button class="tab-btn" data-tab="register">Daftar</button>
+            </div>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Masuk</button>
+            </form>
+            <form id="registerForm" style="display: none;">
+                <input type="text" placeholder="Nama" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <span id="closeCheckout" class="close">&times;</span>
+            </div>
+            <form id="checkoutForm">
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="text" placeholder="Alamat" required>
+                <input type="tel" placeholder="No. HP" required>
+                <select required>
+                    <option value="">Pilih Pembayaran</option>
+                    <option value="cod">COD</option>
+                    <option value="transfer">Transfer Bank</option>
+                    <option value="gopay">GoPay</option>
+                </select>
+                <button type="submit">Bayar Sekarang</button>
+            </form>
+            <div id="orderSummary">
+                <!-- Order summary dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; Minuman anti Galau!!!!.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="quality.js"></script>
+</body>
+</html>
